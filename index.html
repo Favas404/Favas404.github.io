@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Favas — Applications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --ink:#111318; --muted:#5b606b;
+  --line:#dde0e7; --ink-inv:#ffffff; --chip:#ffffff;
+  --shadow:0 18px 44px rgba(17,19,24,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d0e11;--surface:#16181d;--surface2:#1e2128;--ink:#f2f3f6;--muted:#a3a8b4;--line:#282c35;--ink-inv:#111318;--chip:#16181d;--shadow:0 18px 44px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;text-decoration:none;font-size:18px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:10px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.nav-cta{background:var(--ink)!important;color:var(--bg)!important;padding:10px 16px!important}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}}
+
+/* hero */
+.hero{padding-top:64px;padding-bottom:34px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
+h1{font-size:clamp(44px,8.5vw,92px);line-height:.96;letter-spacing:-.035em;font-weight:900;margin:22px 0 18px;max-width:12ch}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero p.lede{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:var(--muted);max-width:620px;margin:0}
+.hero p.lede strong{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:36px;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+.stat{flex:1 1 140px;padding:18px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1}
+.stat span{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:500}
+@media(max-width:640px){.stat{flex:1 1 45%;border-bottom:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:nth-child(n+3){border-bottom:0}}
+
+/* filters */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:52px 0 18px}
+h2{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;margin:0;font-weight:850}
+.section-head p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--muted);font:600 14px "Archivo",sans-serif;padding:10px 16px;min-height:40px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card[hidden]{display:none}
+.stage{position:relative;min-height:228px;display:grid;place-items:center;padding:28px 20px 0;overflow:hidden;background:var(--stage)}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(to top,var(--surface),transparent)}
+.stage .ver{position:absolute;top:16px;right:16px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;background:rgba(0,0,0,.28);color:#fff;border-radius:999px;padding:5px 10px;z-index:2}
+.stage .cat{position:absolute;top:16px;left:16px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);z-index:2}
+
+/* phone mock */
+.phone{width:150px;height:252px;background:#101216;border-radius:26px 26px 0 0;padding:9px 9px 0;box-shadow:0 22px 40px rgba(0,0,0,.35);position:relative;z-index:1}
+.screen{background:#171a20;border-radius:19px 19px 0 0;height:100%;padding:14px 12px;color:#eef0f4;overflow:hidden;font-size:10px}
+.scr-head{font-weight:800;font-size:12.5px;letter-spacing:-.01em}
+.scr-sub{color:#9aa1af;margin-top:2px;font-size:9.5px}
+.pillrow{display:flex;gap:5px;margin:11px 0}
+.pill{border:1px solid #333945;border-radius:999px;padding:3px 8px;font-size:8.5px;font-weight:700;color:#c6ccd8}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#101216}
+.bars{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:14px;border-bottom:1px solid #2b303c;padding-bottom:0}
+.bars i{flex:1;border-radius:5px 5px 0 0;background:#2c323f}
+.bars i.hot{background:var(--accent)}
+.rows{margin-top:12px;display:grid;gap:7px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#1f232d;border-radius:9px;padding:7px 9px;font-size:9.5px}
+.row b{font-size:9.5px}.row span{color:#9aa1af}
+.big-num{font-size:25px;font-weight:900;letter-spacing:-.03em;margin-top:10px}
+.big-num small{font-size:10px;color:var(--accent);font-weight:800}
+/* poster */
+.poster{height:168px;border-radius:13px;margin-top:10px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--accent),#232936 72%)}
+.poster::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.20);right:-42px;top:-42px}
+.poster .pt{position:absolute;left:11px;bottom:26px;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.05;max-width:95px}
+.poster .pe{position:absolute;left:11px;bottom:10px;font-family:"IBM Plex Mono",monospace;font-size:8.5px;color:rgba(255,255,255,.85)}
+.poster .pr{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 7px;font-size:8.5px;font-weight:800}
+/* frames */
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.frame{height:66px;border-radius:10px;position:relative;overflow:hidden}
+.frame span{position:absolute;left:7px;bottom:6px;font-size:8px;font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+/* cassette */
+.cassette{margin-top:26px;background:#22262f;border:1px solid #343a47;border-radius:14px;padding:14px 12px}
+.cassette .label{background:var(--accent);color:#101216;border-radius:8px;padding:7px 9px;font-weight:900;font-size:11px;display:flex;justify-content:space-between}
+.reels{display:flex;justify-content:space-around;margin-top:16px}
+.reel{width:40px;height:40px;border-radius:50%;border:5px dashed #aeb6c4;background:#14171d}
+.tape{height:5px;background:#3a4150;border-radius:99px;margin:13px 8px 2px}
+/* chat */
+.bubbles{display:grid;gap:7px;margin-top:13px}
+.bub{max-width:84%;padding:7px 10px;border-radius:13px;font-size:9.5px;line-height:1.4;background:#242a35}
+.bub.me{justify-self:end;background:var(--accent);color:#101216;font-weight:600;border-bottom-right-radius:4px}
+.bub.ai{border-bottom-left-radius:4px}
+/* sheet */
+.sheet{margin-top:12px;border:1px solid #2d333f;border-radius:11px;overflow:hidden}
+.sheet div{display:grid;grid-template-columns:1.4fr 1fr 1fr}
+.sheet span{padding:6px 8px;font-size:9px;border-bottom:1px solid #262c37;color:#c9cfda}
+.sheet div:first-child span{background:#222833;font-weight:800;color:#fff}
+.sheet span:last-child{text-align:right;font-weight:700;color:#fff}
+
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;align-items:center;gap:13px}
+.app-icon{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;background:var(--stage);color:#fff}
+.app-icon svg{width:24px;height:24px}
+.card h3{margin:0;font-size:23px;letter-spacing:-.025em}
+.platforms{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:2px}
+.card p{color:var(--muted);line-height:1.6;font-size:15px;margin:14px 0 0}
+.feats{list-style:none;margin:15px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.feats li{font-size:12.5px;font-weight:600;background:var(--surface2);border-radius:999px;padding:5px 11px}
+.card-actions{margin-top:auto;padding-top:20px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:14.5px;border-radius:999px;padding:11px 18px;min-height:42px;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn svg{width:15px;height:15px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+.empty{border:1.5px dashed var(--line);border-radius:24px;padding:34px 26px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);display:block;font-size:19px;margin-bottom:6px;letter-spacing:-.02em}
+
+/* publish */
+.publish{margin:64px 0 0;background:var(--ink);color:var(--bg);border-radius:28px;padding:38px 34px}
+.publish h2{color:var(--bg)}
+.publish .sub{color:color-mix(in srgb,var(--bg) 68%,transparent);margin:8px 0 0;line-height:1.6;max-width:620px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(max-width:720px){.options{grid-template-columns:1fr}.publish{padding:30px 22px}}
+.opt{border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:18px;padding:20px}
+.opt.rec{border-color:#22c55e}
+.opt .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#22c55e}
+.opt h3{margin:8px 0 4px;font-size:20px;letter-spacing:-.02em}
+.opt .url{font-family:"IBM Plex Mono",monospace;font-size:13px;opacity:.75;word-break:break-all}
+.opt ul{margin:14px 0 0;padding-left:18px;line-height:1.75;font-size:14.5px;color:color-mix(in srgb,var(--bg) 82%,transparent)}
+.price{font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:14px}
+.price small{font-size:13px;font-weight:600;opacity:.65}
+
+footer{padding-top:44px;padding-bottom:54px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer a{font-weight:700;color:var(--ink);text-decoration:none;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="brand" href="#top"><span class="brand-mark">F</span>Favas<span style="color:var(--muted);font-weight:600">/ apps</span></a>
+  <div class="nav-links">
+    <a href="#apps">Applications</a>
+    <a href="#publish">Publishing</a>
+    <a class="nav-cta" href="https://github.com/Favas404" target="_blank" rel="noopener">GitHub · Favas404</a>
+  </div>
+</div></nav>
+
+<header class="hero wrap" id="top">
+  <span class="hero-tag"><span class="dot"></span> LIVE — GitHub Pages + Firebase Hosting</span>
+  <h1>Apps I built, <span class="outline">in the open.</span></h1>
+  <p class="lede">I'm <strong>Favas</strong>. I build small, focused apps for money, movies, books and everyday life — <strong>Android first, synced to the web</strong>, so they follow me from phone to phone.</p>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>applications</span></div>
+    <div class="stat"><b>4</b><span>live on the web</span></div>
+    <div class="stat"><b>Android + Web</b><span>one account, synced</span></div>
+    <div class="stat"><b>Free</b><span>to host &amp; share</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="section-head" id="apps">
+    <div><h2>The applications</h2><p>Tap a filter, or open any live web app right from its card.</p></div>
+    <div class="filters" role="group" aria-label="Filter applications">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="finance" aria-pressed="false">Finance</button>
+      <button class="chip" data-filter="media" aria-pressed="false">Movies &amp; books</button>
+      <button class="chip" data-filter="ai" aria-pressed="false">AI</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- Fav Expense -->
+    <article class="card" data-cat="finance ai" style="--stage:linear-gradient(150deg,#0e7a5f,#123a30);--accent:#34d399">
+      <div class="stage"><span class="cat">Finance</span><span class="ver">Android + Web</span>
+        <div class="phone"><div class="screen">
+          <div class="scr-head">Good evening</div><div class="scr-sub">December overview</div>
+          <div class="big-num">SAR 4,280 <small>▼ 12%</small></div>
+          <div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:72%"></i><i class="hot" style="height:92%"></i><i style="height:60%"></i></div>
+          <div class="rows"><div class="row"><b>Groceries</b><span>SAR 184</span></div><div class="row"><b>Fuel</b><span>SAR 96</span></div></div>
+        </div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-top"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+          <div><h3>Fav Expense</h3><div class="platforms">ANDROID · IOS WEB · CLOUD SYNC</div></div></div>
+        <p>My everyday expense tracker. Log spending in seconds, ask the built-in AI about your money, and pick up on a second phone exactly where you left off.</p>
+        <ul class="feats"><li>AI assistant</li><li>Budgets &amp; savings</li><li>Google sign-in</li><li>Currency switcher</li><li>Syncs everywhere</li></ul>
+        <div class="card-actions"><a class="btn" href="https://fav-expense.web.app" target="_blank" rel="noopener">Open web app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><span class="btn disabled">APK via hub</span></div>
+      </div>
+    </article>
+
+    <!-- ReelLog -->
+    <article class="card" data-cat="media" style="--stage:linear-gradient(150deg,#6d28d9,#2a1650);--accent:#c084fc">
+      <div class="stage"><span class="cat">Movies &amp; series</span><span class="ver">v1.7.0</span>
+        <div class="phone"><div class="screen">
+          <div class="scr-head">ReelLog</div><div class="scr-sub">Now watching</div>
+          <div class="poster"><span class="pr">IMDb 8.6</span><span class="pt">Severance</span><span class="pe">S02 · E07</span></div>
+          <div class="pillrow"><span class="pill on">★★★★★</span><span class="pill">Summary</span></div>
+        </div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-top"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v16M16 4v16"/></svg></span>
+          <div><h3>ReelLog</h3><div class="platforms">ANDROID · IOS WEB · CLOUD SYNC</div></div></div>
+        <p>A poster-first log for everything I watch and read. Swipe through big artwork, track episodes, rate it myself — and see the real IMDb score beside it.</p>
+        <ul class="feats"><li>Poster deck</li><li>IMDb ratings</li><li>Episode tracking</li><li>Book covers</li><li>Year-end recap</li></ul>
+        <div class="card-actions"><a class="btn" href="https://reellog-app.web.app" target="_blank" rel="noopener">Open web app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><span class="btn disabled">APK via hub</span></div>
+      </div>
+    </article>
+
+    <!-- Frame by Frame -->
+    <article class="card" data-cat="media" style="--stage:linear-gradient(150deg,#b45309,#4a2405);--accent:#fbbf24">
+      <div class="stage"><span class="cat">Movies · Series · Books</span><span class="ver">Android + Web</span>
+        <div class="phone"><div class="screen">
+          <div class="scr-head">Frame by Frame</div><div class="scr-sub">Currently watching &amp; reading</div>
+          <div class="frames">
+            <div class="frame" style="background:linear-gradient(150deg,#f59e0b,#7c2d12)"><span>Movies</span></div>
+            <div class="frame" style="background:linear-gradient(150deg,#0ea5e9,#164e63)"><span>Series</span></div>
+            <div class="frame" style="background:linear-gradient(150deg,#10b981,#064e3b)"><span>Books</span></div>
+            <div class="frame" style="background:linear-gradient(150deg,#ec4899,#500724)"><span>Watchlist</span></div>
+          </div>
+          <div class="rows"><div class="row"><b>Page progress</b><span>212 / 340</span></div></div>
+        </div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-top"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+          <div><h3>Frame by Frame</h3><div class="platforms">ANDROID · WEB PWA · CLOUD SYNC</div></div></div>
+        <p>Movies, series and books in one combined log — counts, personal and IMDb ratings, a watchlist, season and page progress, and summaries for the month and year.</p>
+        <ul class="feats"><li>One log for all media</li><li>Watchlist</li><li>Goals &amp; recap</li><li>AI chatbot</li><li>Add by search</li></ul>
+        <div class="card-actions"><a class="btn" href="https://frame-by-frame-app.web.app" target="_blank" rel="noopener">Open web app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><span class="btn disabled">APK via hub</span></div>
+      </div>
+    </article>
+
+    <!-- Drive In -->
+    <article class="card" data-cat="media" style="--stage:linear-gradient(150deg,#be123c,#4c0519);--accent:#fb7185">
+      <div class="stage"><span class="cat">Media tracker</span><span class="ver">Android</span>
+        <div class="phone"><div class="screen">
+          <div class="scr-head">Drive In</div><div class="scr-sub">Your media, on tape</div>
+          <div class="cassette">
+            <div class="label"><span>SIDE A</span><span>90 MIN</span></div>
+            <div class="reels"><span class="reel"></span><span class="reel"></span></div>
+            <div class="tape"></div>
+          </div>
+          <div class="pillrow"><span class="pill on">Watching</span><span class="pill">Done</span><span class="pill">Queued</span></div>
+        </div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-top"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="8" cy="12" r="2.4"/><circle cx="16" cy="12" r="2.4"/><path d="M10.4 12h3.2"/></svg></span>
+          <div><h3>Drive In</h3><div class="platforms">ANDROID · GOOGLE SIGN-IN · SYNC</div></div></div>
+        <p>A cassette-flavoured media tracker with real Google sign-in and Firebase sync, so your library is the same on every device you sign in on.</p>
+        <ul class="feats"><li>Cassette identity</li><li>Google sign-in</li><li>Firebase sync</li></ul>
+        <div class="card-actions"><span class="btn disabled">Android APK via hub</span></div>
+      </div>
+    </article>
+
+    <!-- Fav AI -->
+    <article class="card" data-cat="ai" style="--stage:linear-gradient(150deg,#1d4ed8,#172554);--accent:#93c5fd">
+      <div class="stage"><span class="cat">AI chat</span><span class="ver">v1.2.2</span>
+        <div class="phone"><div class="screen">
+          <div class="scr-head">Fav AI</div><div class="scr-sub">Ask anything</div>
+          <div class="bubbles">
+            <div class="bub me">Plan my week around work?</div>
+            <div class="bub ai">Sure — here's a simple layout for your days…</div>
+            <div class="bub me">Make it shorter</div>
+            <div class="bub ai">Done. Three priorities a day.</div>
+          </div>
+        </div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-top"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="3"/></svg></span>
+          <div><h3>Fav AI</h3><div class="platforms">ANDROID</div></div></div>
+        <p>My own AI chat app for Android — a clean, familiar messenger-style interface for talking to AI, separate from the expense app.</p>
+        <ul class="feats"><li>Chat interface</li><li>Android native feel</li></ul>
+        <div class="card-actions"><span class="btn disabled">Android APK via hub</span></div>
+      </div>
+    </article>
+
+    <!-- Sheets -->
+    <article class="card" data-cat="finance ai" style="--stage:linear-gradient(150deg,#0f766e,#042f2e);--accent:#5eead4">
+      <div class="stage"><span class="cat">Finance</span><span class="ver">Web + Android</span>
+        <div class="phone"><div class="screen">
+          <div class="scr-head">Sheets</div><div class="scr-sub">This month</div>
+          <div class="pillrow"><span class="pill on">SAR</span><span class="pill">INR</span></div>
+          <div class="sheet">
+            <div><span>Item</span><span>Date</span><span>Amount</span></div>
+            <div><span>Rent</span><span>01 Dec</span><span>1,500</span></div>
+            <div><span>Groceries</span><span>04 Dec</span><span>342</span></div>
+            <div><span>Transfer</span><span>09 Dec</span><span>1,000</span></div>
+            <div><span>Total</span><span></span><span>2,842</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-top"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
+          <div><h3>Sheets</h3><div class="platforms">WEB · ANDROID · SAR ⇄ INR</div></div></div>
+        <p>A finance app in spreadsheet form, with a SAR&nbsp;|&nbsp;INR toggle so every expense can be viewed in both currencies, plus AI help built in.</p>
+        <ul class="feats"><li>SAR ⇄ INR converter</li><li>AI assistant</li><li>Google sign-in</li></ul>
+        <div class="card-actions"><a class="btn" href="https://fav-sheets.web.app" target="_blank" rel="noopener">Open web app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty" id="empty" hidden><b>Nothing here yet</b>No applications in this category — try another filter.</div>
+
+  <section class="publish" id="publish">
+    <h2>Published — on both, for free</h2>
+    <p class="sub">This site is published on both GitHub Pages and Firebase Hosting, at no cost. The private APK hub stays separate and password-gated — this public page only links the live web apps.</p>
+    <div class="options">
+      <div class="opt rec">
+        <span class="tag">Live</span>
+        <h3>GitHub Pages</h3>
+        <div class="url">favas404.github.io</div>
+        <ul>
+          <li>The classic developer-portfolio address</li>
+          <li>Publishes straight from a GitHub repo</li>
+          <li>Free HTTPS, no card needed</li>
+        </ul>
+        <div class="price">$0 <small>/ forever</small></div>
+      </div>
+      <div class="opt">
+        <span class="tag">Live</span>
+        <h3>Firebase Hosting</h3>
+        <div class="url">Firebase Hosting · web.app</div>
+        <ul>
+          <li>Same home as your other web apps</li>
+          <li>Free on the Spark plan</li>
+          <li>Deploys with the workflow you already use</li>
+        </ul>
+        <div class="price">$0 <small>/ forever</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Built by <strong style="color:var(--ink)">Favas</strong> · More apps from my other GitHub accounts coming soon.</span>
+  <a href="https://github.com/Favas404" target="_blank" rel="noopener">github.com/Favas404 ↗</a>
+</footer>
+
+<script>
+var chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card'),empty=document.getElementById('empty');
+chips.forEach(function(chip){
+  chip.addEventListener('click',function(){
+    chips.forEach(function(c){c.setAttribute('aria-pressed','false')});
+    chip.setAttribute('aria-pressed','true');
+    var f=chip.getAttribute('data-filter'),shown=0;
+    cards.forEach(function(card){
+      var show=f==='all'||card.getAttribute('data-cat').split(' ').indexOf(f)>-1;
+      card.hidden=!show; if(show)shown++;
+    });
+    empty.hidden=shown>0;
+  });
+});
+</script>
+</body>
+</html>
